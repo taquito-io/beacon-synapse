@@ -1,6 +1,6 @@
 # beacon-synapse
 
-[Matrix](https://matrix.org/) homeserver image for operating [Beacon](https://tzip.tezosagora.org/proposal/tzip-10/) relay nodes, maintained for testing and as a public reference implementation. ECAD no longer operates public relay nodes. Beacon is the open communication standard connecting Tezos wallets and dApps, ratified as [TZIP-10](https://tzip.tezosagora.org/proposal/tzip-10/). Matrix provides the federated transport layer.
+[Matrix](https://matrix.org/) homeserver image for operating [Beacon](https://tzip.tezosagora.org/proposal/tzip-10/) relay nodes, maintained under the vendor-neutral [`taquito-io`](https://github.com/taquito-io) organization for testing and as a public AGPLv3 reference implementation (originally developed by ECAD Labs). Neither `taquito-io` nor ECAD Labs operates public relay nodes. Beacon is the open communication standard connecting Tezos wallets and dApps, ratified as [TZIP-10](https://tzip.tezosagora.org/proposal/tzip-10/). Matrix provides the federated transport layer.
 
 ## Provenance
 
@@ -108,13 +108,13 @@ Available types: `synchrotron`, `event_persister`, `federation_inbound`, `federa
 
 ```bash
 # Default: uses /config/homeserver.yaml with variable substitution
-docker run ghcr.io/ecadinfra/beacon-synapse
+docker run ghcr.io/taquito-io/beacon-synapse
 
 # Custom config path
-docker run ghcr.io/ecadinfra/beacon-synapse -c /custom/homeserver.yaml
+docker run ghcr.io/taquito-io/beacon-synapse -c /custom/homeserver.yaml
 
 # Skip template substitution (if you mount a pre-configured file)
-docker run ghcr.io/ecadinfra/beacon-synapse --skip-templating
+docker run ghcr.io/taquito-io/beacon-synapse --skip-templating
 ```
 
 ### Ports
@@ -216,12 +216,12 @@ The more independent operators running relay infrastructure, the more resilient 
 
 ### Operator maintenance
 
-This repository is maintained for testing and as a public reference for relay
-operators. ECAD no longer operates public relay nodes. Listing a
-remote relay in `known_servers` enables discovery; it does not mean that ECAD
-operates that relay, maintains its software, or has validated its deployed build.
-Each operator is responsible for its own Synapse upgrades, custom modules,
-configuration, monitoring, and wallet interoperability checks.
+This repository is maintained under `taquito-io` for testing and as a public
+reference for relay operators. `taquito-io` does not operate public relay nodes.
+Listing a remote relay in `known_servers` enables discovery; it does not mean
+that `taquito-io` operates that relay, maintains its software, or has validated
+its deployed build. Each operator is responsible for its own Synapse upgrades,
+custom modules, configuration, monitoring, and wallet interoperability checks.
 
 Track [Synapse releases](https://github.com/element-hq/synapse/releases) and review
 upgrade notes before deployment. A client SDK release does not update the relay
@@ -237,10 +237,10 @@ not certify another operator's deployment.
 ## Links
 
 - [TZIP-10 specification](https://tzip.tezosagora.org/proposal/tzip-10/) (the Beacon standard)
+- [Taquito](https://taquito.io) ([`taquito-io/beacon-sdk-taquito-patches`](https://github.com/taquito-io/beacon-sdk-taquito-patches))
 - [Beacon SDK](https://github.com/airgap-it/beacon-sdk) (Papers/AirGap)
 - [AirGap beacon-node](https://github.com/airgap-it/beacon-node) (upstream relay node)
 - [Synapse](https://github.com/element-hq/synapse) (Matrix homeserver)
-- [ECAD Infra](https://ecadinfra.com)
 
 ## License
 
